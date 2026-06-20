@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Sh5n8ybirKGbXih5utQIp"
+uri = "file://artifacts/atmata-tech/atmata-tech-dist.tar.gz"
+type = "unspecified"
+title = "Atmata Tech — ملفات الموقع الجاهزة"
