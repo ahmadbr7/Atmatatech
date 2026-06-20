@@ -528,23 +528,23 @@ export default function Landing() {
         </section>
 
         {/* ── 5. FINAL CTA ── */}
-        <section className="bg-foreground py-28">
+        <section className="py-28 bg-primary/[0.07] border-t border-primary/15">
           <div className="container mx-auto px-6 text-center">
             <FadeIn>
-              <div className="inline-block border border-background/20 bg-background/10 text-background/70 text-xs font-mono px-4 py-1.5 rounded-full mb-8 tracking-widest">
+              <div className="inline-block border border-primary/30 bg-primary/10 text-primary text-xs font-mono px-4 py-1.5 rounded-full mb-8 tracking-widest">
                 {t.cta.badge}
               </div>
-              <h2 className="text-3xl md:text-5xl font-bold font-sans text-background mb-6 max-w-3xl mx-auto leading-snug">
+              <h2 className="text-3xl md:text-5xl font-bold font-sans text-foreground mb-6 max-w-3xl mx-auto leading-snug">
                 {t.cta.title}
               </h2>
-              <p className="text-background/50 text-lg mb-12 max-w-xl mx-auto leading-relaxed">
+              <p className="text-muted-foreground text-lg mb-12 max-w-xl mx-auto leading-relaxed">
                 {t.cta.sub}
               </p>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="inline-block">
                 <Button
                   onClick={openSurvey}
                   size="lg"
-                  className="h-14 px-10 rounded-full text-base font-medium bg-background text-foreground hover:bg-background/90 shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all"
+                  className="h-14 px-10 rounded-full text-base font-medium bg-primary text-white hover:bg-primary/90 shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] transition-all"
                   data-testid="button-final-cta"
                 >
                   {t.cta.cta}
@@ -555,8 +555,8 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="py-7 border-t border-border/10 bg-foreground text-center">
-        <div className="container mx-auto px-6 font-mono tracking-widest text-xs text-foreground/25">
+      <footer className="py-7 border-t border-border/50 bg-background text-center">
+        <div className="container mx-auto px-6 font-mono tracking-widest text-xs text-muted-foreground/50">
           © {new Date().getFullYear()} ATMATA TECH. {lang === "ar" ? "جميع الحقوق محفوظة." : "ALL RIGHTS RESERVED."}
         </div>
       </footer>
