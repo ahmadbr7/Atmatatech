@@ -10,10 +10,10 @@ function buildWhatsAppUrl(answers: Record<string, string>) {
   const lines = [
     "مرحباً، أنا مهتم بخدمات Atmata Tech.",
     "",
-    `📌 نوع النشاط: ${answers.business || "—"}`,
-    `🔥 أكبر تحدٍ الآن: ${answers.pain || "—"}`,
-    `👥 حجم الفريق: ${answers.team || "—"}`,
-    `🎯 الهدف الرئيسي: ${answers.goal || "—"}`,
+    `- نوع النشاط: ${answers.business || "—"}`,
+    `- أكبر تحدٍ الآن: ${answers.pain || "—"}`,
+    `- حجم الفريق: ${answers.team || "—"}`,
+    `- الهدف الرئيسي: ${answers.goal || "—"}`,
     "",
     "أرجو التواصل معي لترتيب جلسة هندسة العمليات المجانية.",
   ];
@@ -91,10 +91,10 @@ const content = {
       title: "هل تملك عملاً تجارياً.. أم أن العمل التجاري يملكك؟",
       intro: "كصاحب عمل، ينتهي يومك وأنت غارق في:",
       items: [
-        { icon: "📱", text: "الرد على رسائل واتساب متكررة لا تنتهي" },
-        { icon: "📋", text: "نقل بيانات يدوياً بين ملفات وأنظمة لا تتحدث مع بعضها" },
-        { icon: "🔥", text: "متابعة أخطاء الموظفين في المهام الروتينية" },
-        { icon: "💸", text: "فرص مبيعات تضيع لأنك لم تتابع في الوقت المناسب" },
+        { num: "01", text: "الرد على رسائل واتساب متكررة لا تنتهي" },
+        { num: "02", text: "نقل بيانات يدوياً بين ملفات وأنظمة لا تتحدث مع بعضها" },
+        { num: "03", text: "متابعة أخطاء الموظفين في المهام الروتينية" },
+        { num: "04", text: "فرص مبيعات تضيع لأنك لم تتابع في الوقت المناسب" },
       ],
       truth: "الحقيقة المرّة:",
       truthText: "شركتك لا تتوسع لأنك أنت عنق الزجاجة. إذا توقفتَ أنت.. توقف تدفق المال.",
@@ -161,10 +161,10 @@ const content = {
       title: "Do You Own a Business... or Does the Business Own You?",
       intro: "As a business owner, your day ends buried in:",
       items: [
-        { icon: "📱", text: "Endlessly replying to repetitive WhatsApp messages manually" },
-        { icon: "📋", text: "Moving data by hand between files and systems that don't talk to each other" },
-        { icon: "🔥", text: "Fixing employee errors in routine, repetitive tasks" },
-        { icon: "💸", text: "Sales opportunities slipping away because follow-up was too late" },
+        { num: "01", text: "Endlessly replying to repetitive WhatsApp messages manually" },
+        { num: "02", text: "Moving data by hand between files and systems that don't talk to each other" },
+        { num: "03", text: "Fixing employee errors in routine, repetitive tasks" },
+        { num: "04", text: "Sales opportunities slipping away because follow-up was too late" },
       ],
       truth: "The bitter truth:",
       truthText: "Your business can't scale because YOU are the bottleneck. If you stop, the money stops.",
@@ -435,7 +435,7 @@ export default function Landing() {
             >
               {t.hero.badge}
             </motion.div>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold text-foreground mb-8">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold text-foreground mb-8" style={{ lineHeight: 1.75 }}>
               <span className="block">{t.hero.headline1}</span>
               <span className="block text-muted-foreground/60">{t.hero.headline1b}</span>
               <span className="block text-primary">{t.hero.headline2}</span>
@@ -461,14 +461,14 @@ export default function Landing() {
         <section className="container mx-auto px-6 py-20 border-t border-border/50">
           <FadeIn>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 font-sans">{t.pain.title}</h2>
-              <p className="text-muted-foreground text-lg mb-10">{t.pain.intro}</p>
-              <div className="grid sm:grid-cols-2 gap-4 mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-8 font-sans" style={{ lineHeight: 1.75 }}>{t.pain.title}</h2>
+              <p className="text-muted-foreground text-lg mb-12 leading-loose">{t.pain.intro}</p>
+              <div className="grid sm:grid-cols-2 gap-5 mb-14">
                 {t.pain.items.map((item, i) => (
                   <FadeIn key={i} delay={0.1 * i}>
-                    <div className="flex items-start gap-4 p-5 rounded-xl border border-border bg-card">
-                      <span className="text-2xl leading-none mt-0.5">{item.icon}</span>
-                      <p className="text-foreground leading-relaxed text-sm">{item.text}</p>
+                    <div className="flex items-start gap-5 p-6 rounded-xl border border-border bg-card">
+                      <span className="text-xs font-mono text-primary font-bold mt-1 shrink-0 w-6">{item.num}</span>
+                      <p className="text-foreground text-sm" style={{ lineHeight: 1.8 }}>{item.text}</p>
                     </div>
                   </FadeIn>
                 ))}
@@ -488,7 +488,7 @@ export default function Landing() {
           <div className="container mx-auto px-6">
             <FadeIn>
               <div className="text-center mb-20 max-w-2xl mx-auto">
-                <h2 className="text-3xl md:text-5xl font-bold mb-5 font-sans">{t.outcomes.title}</h2>
+                <h2 className="text-3xl md:text-5xl font-bold mb-5 font-sans" style={{ lineHeight: 1.75 }}>{t.outcomes.title}</h2>
                 <p className="text-muted-foreground text-lg">{t.outcomes.sub}</p>
               </div>
             </FadeIn>
@@ -508,7 +508,7 @@ export default function Landing() {
         <section className="container mx-auto px-6 py-28">
           <FadeIn>
             <div className="text-center mb-20 max-w-2xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 font-sans">{t.process.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 font-sans" style={{ lineHeight: 1.75 }}>{t.process.title}</h2>
             </div>
           </FadeIn>
           <div className="max-w-2xl mx-auto space-y-6">
@@ -535,7 +535,7 @@ export default function Landing() {
               <div className="inline-block border border-primary/30 bg-primary/10 text-primary text-xs font-mono px-4 py-1.5 rounded-full mb-8 tracking-widest">
                 {t.cta.badge}
               </div>
-              <h2 className="text-3xl md:text-5xl font-bold font-sans text-foreground mb-6 max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-5xl font-bold font-sans text-foreground mb-6 max-w-3xl mx-auto" style={{ lineHeight: 1.75 }}>
                 {t.cta.title}
               </h2>
               <p className="text-muted-foreground text-lg mb-12 max-w-xl mx-auto leading-relaxed">
