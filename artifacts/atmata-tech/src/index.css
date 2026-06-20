@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -57,10 +57,10 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
-  --font-body: 'Inter', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -68,12 +68,11 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* Light mode */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
-
   --opaque-button-border-intensity: -8;
-
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
@@ -83,7 +82,7 @@
   --card: 0 0% 100%;
   --card-foreground: 220 15% 12%;
   --card-border: 220 10% 88%;
-  
+
   --sidebar: 40 20% 97%;
   --sidebar-foreground: 220 15% 12%;
   --sidebar-border: 220 10% 88%;
@@ -110,7 +109,7 @@
 
   --input: 220 10% 88%;
   --ring: 221 83% 53%;
-  
+
   --chart-1: 221 83% 53%;
   --chart-2: 200 80% 50%;
   --chart-3: 180 70% 50%;
@@ -122,46 +121,63 @@
   --spacing: 0.25rem;
 
   --sidebar-primary-border: hsl(var(--sidebar-primary));
-  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --sidebar-accent-border: hsl(var(--sidebar-accent));
-  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --primary-border: hsl(var(--primary));
-  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --secondary-border: hsl(var(--secondary));
-  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --muted-border: hsl(var(--muted));
-  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --accent-border: hsl(var(--accent));
-  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --destructive-border: hsl(var(--destructive));
-  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
+/* Dark mode - Matte deep charcoal */
 .dark {
-  --background: 220 15% 12%;
-  --foreground: 40 20% 97%;
-  --border: 220 10% 25%;
-  --card: 220 15% 10%;
-  --card-foreground: 40 20% 97%;
-  --card-border: 220 10% 25%;
-  
-  --popover: 220 15% 10%;
-  --popover-foreground: 40 20% 97%;
-  --popover-border: 220 10% 25%;
+  --background: 222 18% 10%;
+  --foreground: 210 20% 92%;
+  --border: 220 14% 20%;
+  --card: 222 18% 13%;
+  --card-foreground: 210 20% 92%;
+  --card-border: 220 14% 20%;
 
-  --primary: 221 83% 53%;
+  --sidebar: 222 18% 10%;
+  --sidebar-foreground: 210 20% 92%;
+  --sidebar-border: 220 14% 20%;
+  --sidebar-primary: 221 83% 58%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 14% 18%;
+  --sidebar-accent-foreground: 210 20% 92%;
+  --sidebar-ring: 221 83% 58%;
+
+  --popover: 222 18% 13%;
+  --popover-foreground: 210 20% 92%;
+  --popover-border: 220 14% 20%;
+
+  --primary: 221 83% 60%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 220 10% 20%;
-  --secondary-foreground: 40 20% 97%;
-  --muted: 220 10% 20%;
-  --muted-foreground: 220 10% 65%;
-  --accent: 221 83% 53%;
+  --secondary: 220 14% 18%;
+  --secondary-foreground: 210 20% 92%;
+  --muted: 220 14% 18%;
+  --muted-foreground: 220 12% 55%;
+  --accent: 221 83% 60%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
+  --destructive: 0 72% 55%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 220 10% 25%;
-  --ring: 221 83% 53%;
+  --input: 220 14% 20%;
+  --ring: 221 83% 60%;
+
+  --chart-1: 221 83% 60%;
+  --chart-2: 200 75% 55%;
+  --chart-3: 180 65% 50%;
+  --chart-4: 160 55% 48%;
+  --chart-5: 140 48% 45%;
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
 }
 
 @layer base {
@@ -172,7 +188,7 @@
   body {
     @apply font-body antialiased bg-background text-foreground;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans tracking-tight;
   }
