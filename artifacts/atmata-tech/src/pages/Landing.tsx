@@ -1,149 +1,221 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, X, ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 
-const WHATSAPP_URL = "https://wa.me/963981488708";
+/* ─── WhatsApp builder ─── */
+const PHONE = "963981488708";
 
+function buildWhatsAppUrl(answers: Record<string, string>) {
+  const lines = [
+    "مرحباً، أنا مهتم بخدمات Atmata Tech.",
+    "",
+    `📌 نوع النشاط: ${answers.business || "—"}`,
+    `🔥 أكبر تحدٍ الآن: ${answers.pain || "—"}`,
+    `👥 حجم الفريق: ${answers.team || "—"}`,
+    `🎯 الهدف الرئيسي: ${answers.goal || "—"}`,
+    "",
+    "أرجو التواصل معي لترتيب جلسة هندسة العمليات المجانية.",
+  ];
+  return `https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+/* ─── Survey data ─── */
+const surveySteps = [
+  {
+    key: "business",
+    question: "ما طبيعة نشاطك التجاري؟",
+    questionEn: "What type of business do you run?",
+    options: [
+      { ar: "متجر أو تجارة إلكترونية", en: "E-commerce / Online Store" },
+      { ar: "خدمات ومقاولات", en: "Services / Contracting" },
+      { ar: "مطعم أو قهوة", en: "Restaurant / Café" },
+      { ar: "عيادة أو رعاية صحية", en: "Clinic / Healthcare" },
+      { ar: "تعليم أو تدريب", en: "Education / Training" },
+      { ar: "غير ذلك", en: "Other" },
+    ],
+  },
+  {
+    key: "pain",
+    question: "أكبر مشكلة تسرق وقتك وأموالك الآن؟",
+    questionEn: "What's draining your time and money most right now?",
+    options: [
+      { ar: "الرد على رسائل الواتساب المتكررة يدوياً", en: "Manually replying to repetitive WhatsApp messages" },
+      { ar: "فوضى متابعة العملاء وضياع الفرص", en: "Losing leads due to poor follow-up" },
+      { ar: "نقل البيانات يدوياً بين الأنظمة والملفات", en: "Manually moving data between systems / files" },
+      { ar: "أخطاء الموظفين في المهام المتكررة", en: "Employee errors in repetitive tasks" },
+      { ar: "عدم وجود تقارير واضحة للأداء", en: "No clear performance reports" },
+    ],
+  },
+  {
+    key: "team",
+    question: "كم عدد أفراد فريقك؟",
+    questionEn: "How large is your team?",
+    options: [
+      { ar: "أعمل بمفردي", en: "Solo" },
+      { ar: "٢–٥ أشخاص", en: "2–5 people" },
+      { ar: "٦–٢٠ شخصاً", en: "6–20 people" },
+      { ar: "أكثر من ٢٠ شخصاً", en: "20+ people" },
+    ],
+  },
+  {
+    key: "goal",
+    question: "ماذا تريد تحقيقه خلال ٩٠ يوماً؟",
+    questionEn: "What do you want to achieve in the next 90 days?",
+    options: [
+      { ar: "مضاعفة المبيعات بدون توظيف إضافي", en: "Double sales without hiring more staff" },
+      { ar: "استعادة وقتي والخروج من الأعمال الروتينية", en: "Free my time from daily operations" },
+      { ar: "تحسين تجربة عملائي وزيادة رضاهم", en: "Improve customer experience & satisfaction" },
+      { ar: "تقليل الأخطاء وزيادة كفاءة الفريق", en: "Reduce errors and boost team efficiency" },
+    ],
+  },
+];
+
+/* ─── Content ─── */
 const content = {
   ar: {
     dir: "rtl" as const,
     lang: "ar",
-    nav: { brand: "Atmata Tech", brandSub: "أتمتا تيك", cta: "تواصل معنا", langToggle: "EN" },
+    langToggle: "EN",
+    nav: { brand: "Atmata Tech", brandSub: "أتمتا تيك", cta: "احجز جلستك المجانية" },
     hero: {
-      headline1: "نحوّل عملياتك التجارية",
-      headline2: "إلى منظومة آلية بالكامل",
-      sub: "نبني أنظمة أتمتة أعمال متكاملة بدقة هندسية عالية. تخلص من الفوضى اليدوية وابدأ في التوسع بثقة.",
-      cta: "احجز استشارة تقنية",
+      badge: "نظام النمو الذاتي التشغيل",
+      headline1: "اترك العمل",
+      headline1b: "داخل شركتك",
+      headline2: "ودعها تعمل لأجلك تلقائياً",
+      sub: "نصنع لك نظام نمو ذاتي التشغيل يتولى البيع، خدمة العملاء، ومتابعة العمليات على مدار الساعة — ضاعف أرباحك وحرّر وقتك دون توظيف فريق ضخم.",
+      cta: "احجز جلسة هندسة عمليات مجانية",
+      ctaSub: "٣٠ دقيقة كافية لترى الخريطة الكاملة لأتمتة مشروعك",
     },
-    comparison: {
-      title: "الفرق بين العمل العشوائي والمنظومة الآلية",
-      before: {
-        label: "قبل",
-        title: "فوضى يدوية",
-        items: [
-          "ساعات تُهدر يومياً على إدخال البيانات ومزامنتها يدوياً بين الأنظمة.",
-          "استفسارات العملاء تضيع في واتساب دون متابعة أو توثيق.",
-          "أخطاء بشرية متراكمة تبطئ العمليات وتُعيق النمو.",
-        ],
-      },
-      after: {
-        label: "بعد",
-        title: "أتمتة جراحية",
-        items: [
-          "تدفق البيانات بين الأنظمة فورياً وبدون أي تدخل بشري.",
-          "بوتات ذكية تُعالج 80٪ من الاستفسارات الروتينية على الفور.",
-          "تنفيذ مثالي يُحرر فريقك للتركيز على الاستراتيجية والنمو.",
-        ],
-      },
+    pain: {
+      title: "هل تملك عملاً تجارياً.. أم أن العمل التجاري يملكك؟",
+      intro: "كصاحب عمل، ينتهي يومك وأنت غارق في:",
+      items: [
+        { icon: "📱", text: "الرد على رسائل واتساب متكررة لا تنتهي" },
+        { icon: "📋", text: "نقل بيانات يدوياً بين ملفات وأنظمة لا تتحدث مع بعضها" },
+        { icon: "🔥", text: "متابعة أخطاء الموظفين في المهام الروتينية" },
+        { icon: "💸", text: "فرص مبيعات تضيع لأنك لم تتابع في الوقت المناسب" },
+      ],
+      truth: "الحقيقة المرّة:",
+      truthText: "شركتك لا تتوسع لأنك أنت عنق الزجاجة. إذا توقفتَ أنت.. توقف تدفق المال.",
     },
-    systems: {
-      title: "أنظمتنا الأساسية",
-      sub: "بنية تحتية صلبة تعتمد على أفضل التقنيات في العالم",
+    outcomes: {
+      title: "ما الذي يتغير فعلاً في مشروعك؟",
+      sub: "لا نبيع برمجيات — نبيع النتائج التي تضعها في جيبك",
       items: [
         {
-          num: "01", tag: "COMMUNICATION",
-          title: "تكامل واتساب وإدارة علاقات العملاء",
-          bullets: ["صندوق بريد موحد لكامل فريق المبيعات", "متابعة آلية وعروض مخصصة", "مزامنة CRM فورية في الوقت الحقيقي"],
+          result: "ماكينة مبيعات تعمل ٢٤/٧",
+          desc: "كل عميل يسأل عبر واتساب يحصل على رد فوري يقوده نحو الشراء — حتى وأنت نائم. لا يذهب لمنافسيك بعد اليوم.",
+          metric: "٠ فرصة ضائعة",
         },
         {
-          num: "02", tag: "INTELLIGENCE",
-          title: "بوتات وعملاء الذكاء الاصطناعي",
-          bullets: ["عملاء مدرّبون على بيانات شركتك تحديداً", "دعم عملاء آلي على مدار الساعة", "توجيه ذكي للاستفسارات المعقدة"],
+          result: "موظف عمليات لا يخطئ ولا ينام",
+          desc: "تنتقل البيانات، تُحدَّث الفواتير، وتُجدوَل المواعيد تلقائياً بدون لمسة بشرية واحدة. نسبة الخطأ ترتفع إلى صفر.",
+          metric: "٠٪ أخطاء بشرية",
         },
         {
-          num: "03", tag: "ORCHESTRATION",
-          title: "تدفقات البيانات عبر n8n",
-          bullets: ["ربط أكثر من 200 منصة ونظام", "توجيه موثوق عبر Webhook و API", "منطق متسامح مع الأخطاء وبدائل تلقائية"],
+          result: "تقارير ومراقبة من شاشة واحدة",
+          desc: "تتدخل يدوياً فقط حين يتطلب الأمر قرارك الاستراتيجي. أما الروتين؟ فالنظام يتولاه كاملاً.",
+          metric: "١٠٠٪ تحت السيطرة",
         },
       ],
     },
-    framework: {
-      title: "كيفية العمل معنا",
-      sub: "منهجية واضحة، بدون تعقيدات",
+    process: {
+      title: "٣ خطوات تفصلك عن مشروع يعمل لأجلك",
       steps: [
-        { num: "01", title: "التحليل والتخطيط", desc: "ندرس عملياتك الحالية، نرصد نقاط الاختناق، ونرسم بنية تدفق البيانات المثلى." },
-        { num: "02", title: "البناء والتكامل", desc: "مهندسونا يبنون خطوط الأتمتة وعملاء الذكاء الاصطناعي في بيئة مخصصة وآمنة." },
-        { num: "03", title: "الإطلاق والتوسع", desc: "ننشر الأنظمة، ندرّب فريقك، ونقدم تحسيناً مستمراً لضمان التوسع السلس." },
+        { num: "01", title: "جلسة التحليل المجانية", desc: "ندرس عملياتك الحالية ونرسم لك خريطة واضحة تُظهر أين يضيع وقتك ومالك — في ٣٠ دقيقة فقط." },
+        { num: "02", title: "بناء نظام النمو الخاص بك", desc: "نصمم ونبني الأنظمة لتعمل خلف الكواليس وتغطي كل الثغرات، دون أن تضطر لفهم أي شيء تقني." },
+        { num: "03", title: "التشغيل الذاتي الحقيقي", desc: "نطلق النظام ونعلمك كيف تراقب الأرباح والتقارير من شاشة واحدة. أنت تحكم، النظام ينفّذ." },
       ],
     },
-    finalCta: {
-      title: "مستعد لبناء منظومتك؟",
-      sub: "توقف عن إدارة الفوضى. دعنا نهندس نظاماً يُدير أعمالك بدقة جراحية.",
-      cta: "احجز استشارة تقنية",
+    cta: {
+      badge: "الأماكن محدودة هذا الأسبوع",
+      title: "توقف عن إهدار ٤٠٪ من وقت فريقك في مهام يمكن للآلة فعلها في ثانية",
+      sub: "احجز الآن جلسة هندسة عمليات مجانية لمدة ٣٠ دقيقة — سنخرج منها بمخطط واضح يُظهر كيف توفر آلاف الدولارات شهرياً.",
+      cta: "احجز مقعدك الاستراتيجي الآن",
     },
-    footer: `© ${new Date().getFullYear()} ATMATA TECH. جميع الحقوق محفوظة.`,
+    survey: {
+      title: "قبل التواصل — ٤ أسئلة سريعة",
+      sub: "حتى نعدّ لك الجلسة المناسبة تماماً لواقعك",
+      next: "التالي",
+      back: "رجوع",
+      submit: "أرسل وافتح واتساب",
+      submitSub: "ستنفتح رسالة جاهزة — اضغط إرسال فقط",
+    },
   },
   en: {
     dir: "ltr" as const,
     lang: "en",
-    nav: { brand: "Atmata Tech", brandSub: "أتمتا تيك", cta: "Contact Us", langToggle: "عربي" },
+    langToggle: "عربي",
+    nav: { brand: "Atmata Tech", brandSub: "أتمتا تيك", cta: "Book Your Free Session" },
     hero: {
-      headline1: "We Transform Your Business Operations",
-      headline2: "Into a Fully Automated System",
-      sub: "We build integrated business automation systems with precision engineering. Eliminate manual chaos and start scaling with confidence.",
-      cta: "Book a Technical Consultation",
+      badge: "Self-Operating Growth System",
+      headline1: "Stop Working",
+      headline1b: "Inside Your Business",
+      headline2: "Let It Work For You — Automatically",
+      sub: "We build a self-operating growth system that handles sales, customer service, and operations 24/7 — double your revenue and reclaim your time without hiring a large team.",
+      cta: "Book a Free Operations Session",
+      ctaSub: "30 minutes is all it takes to map your full automation roadmap",
     },
-    comparison: {
-      title: "The Difference Between Manual Chaos and Automated Systems",
-      before: {
-        label: "Before",
-        title: "Manual Chaos",
-        items: [
-          "Hours wasted daily on manual data entry and platform syncing.",
-          "Customer inquiries lost in WhatsApp without a unified CRM view.",
-          "Human errors accumulate and slow down operations.",
-        ],
-      },
-      after: {
-        label: "After",
-        title: "Surgical Automation",
-        items: [
-          "Data flows between systems instantly with zero manual intervention.",
-          "Intelligent bots handle 80% of routine inquiries immediately.",
-          "Flawless execution frees your team to focus on strategy and growth.",
-        ],
-      },
+    pain: {
+      title: "Do You Own a Business... or Does the Business Own You?",
+      intro: "As a business owner, your day ends buried in:",
+      items: [
+        { icon: "📱", text: "Endlessly replying to repetitive WhatsApp messages manually" },
+        { icon: "📋", text: "Moving data by hand between files and systems that don't talk to each other" },
+        { icon: "🔥", text: "Fixing employee errors in routine, repetitive tasks" },
+        { icon: "💸", text: "Sales opportunities slipping away because follow-up was too late" },
+      ],
+      truth: "The bitter truth:",
+      truthText: "Your business can't scale because YOU are the bottleneck. If you stop, the money stops.",
     },
-    systems: {
-      title: "Our Core Systems",
-      sub: "Solid infrastructure built on the world's best technologies",
+    outcomes: {
+      title: "What Actually Changes in Your Business?",
+      sub: "We don't sell software — we sell the results that land in your pocket",
       items: [
         {
-          num: "01", tag: "COMMUNICATION",
-          title: "WhatsApp & CRM Integration",
-          bullets: ["Unified inbox for your entire sales team", "Automated follow-ups and personalized offers", "Real-time CRM data synchronization"],
+          result: "A Sales Machine That Works 24/7",
+          desc: "Every WhatsApp inquiry gets an instant reply that guides the customer toward buying — even while you sleep. No more losing leads to competitors.",
+          metric: "0 leads lost",
         },
         {
-          num: "02", tag: "INTELLIGENCE",
-          title: "AI Bots & Intelligent Agents",
-          bullets: ["Agents trained specifically on your company's data", "24/7 autonomous customer support", "Smart routing for complex technical queries"],
+          result: "An Operations Employee That Never Sleeps or Errs",
+          desc: "Data moves, invoices update, and appointments schedule automatically — zero human touch. Error rate drops to zero.",
+          metric: "0% human error",
         },
         {
-          num: "03", tag: "ORCHESTRATION",
-          title: "n8n Data Flow Automation",
-          bullets: ["Connect 200+ distinct platforms and systems", "Reliable webhook and API routing", "Error-tolerant logic with automatic fallbacks"],
+          result: "Full Visibility From One Screen",
+          desc: "You intervene manually only when a strategic decision is needed. The routine? The system handles it entirely.",
+          metric: "100% in control",
         },
       ],
     },
-    framework: {
-      title: "How We Work",
-      sub: "A clear methodology, no complexity",
+    process: {
+      title: "3 Steps Between You and a Business That Works for You",
       steps: [
-        { num: "01", title: "Analyze & Map", desc: "We audit your current operations, identify bottlenecks, and map the ideal data flow architecture." },
-        { num: "02", title: "Build & Integrate", desc: "Our engineers build automation pipelines and AI agents in a dedicated, secure environment." },
-        { num: "03", title: "Launch & Scale", desc: "We deploy systems, train your team, and provide ongoing refinement for flawless scale." },
+        { num: "01", title: "Free Analysis Session", desc: "We study your current operations and draw a clear map showing where your time and money are leaking — in just 30 minutes." },
+        { num: "02", title: "Build Your Growth System", desc: "We design and build the systems to run behind the scenes and cover every gap — no technical knowledge required from you." },
+        { num: "03", title: "True Autonomous Operation", desc: "We launch the system and show you how to monitor profits and reports from one screen. You command, the system executes." },
       ],
     },
-    finalCta: {
-      title: "Ready to Build Your System?",
-      sub: "Stop managing the chaos. Let us engineer a system that runs your business with surgical precision.",
-      cta: "Book a Consultation",
+    cta: {
+      badge: "Limited spots this week",
+      title: "Stop Wasting 40% of Your Team's Time on Tasks a Machine Can Do in a Second",
+      sub: "Book now a free 30-minute Operations Engineering Session — we'll walk out with a clear roadmap showing how to save thousands of dollars monthly.",
+      cta: "Reserve Your Strategic Seat Now",
     },
-    footer: `© ${new Date().getFullYear()} ATMATA TECH. ALL RIGHTS RESERVED.`,
+    survey: {
+      title: "Before We Connect — 4 Quick Questions",
+      sub: "So we can tailor the session perfectly to your situation",
+      next: "Next",
+      back: "Back",
+      submit: "Send & Open WhatsApp",
+      submitSub: "A ready-to-send message will open — just hit Send",
+    },
   },
 };
 
+/* ─── FadeIn helper ─── */
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
     initial={{ opacity: 0, y: 24 }}
@@ -156,106 +228,144 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
   </motion.div>
 );
 
-const WhatsAppMockup = () => (
-  <div className="w-full max-w-sm bg-card border border-border rounded-xl shadow-sm flex flex-col overflow-hidden transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-    <div className="h-10 border-b border-border flex items-center px-4 gap-2 bg-muted/30">
-      <div className="w-2.5 h-2.5 rounded-full bg-red-400/50"></div>
-      <div className="w-2.5 h-2.5 rounded-full bg-amber-400/50"></div>
-      <div className="w-2.5 h-2.5 rounded-full bg-green-400/50"></div>
-      <div className="mr-2 text-xs text-muted-foreground font-mono">CRM Console</div>
-    </div>
-    <div className="p-4 space-y-4">
-      <div className="flex gap-3 items-end">
-        <div className="bg-muted w-8 h-8 rounded-full shrink-0"></div>
-        <div className="bg-muted/60 rounded-2xl rounded-bl-none p-3 text-sm text-muted-foreground w-[70%]">
-          <div className="h-2 bg-border rounded w-full mb-2"></div>
-          <div className="h-2 bg-border rounded w-2/3"></div>
-        </div>
-      </div>
-      <div className="flex gap-3 items-end justify-end">
-        <div className="bg-primary/10 border border-primary/20 rounded-2xl rounded-br-none p-3 w-[60%]">
-          <div className="h-2 bg-primary/40 rounded w-full mb-2"></div>
-          <div className="h-2 bg-primary/40 rounded w-1/2"></div>
-        </div>
-      </div>
-      <div className="flex gap-3 items-end">
-        <div className="bg-muted w-8 h-8 rounded-full shrink-0"></div>
-        <div className="bg-muted/60 rounded-2xl rounded-bl-none p-3 w-[55%]">
-          <div className="h-2 bg-border rounded w-full mb-2"></div>
-          <div className="h-2 bg-border rounded w-3/4"></div>
-        </div>
-      </div>
-      <div className="h-8 bg-muted/30 rounded-full border border-border flex items-center px-3 gap-2">
-        <div className="w-3 h-3 rounded-full bg-primary/30"></div>
-        <div className="h-1.5 bg-border rounded w-24"></div>
-      </div>
-    </div>
-  </div>
-);
+/* ─── Survey Modal ─── */
+function SurveyModal({ lang, onClose }: { lang: "ar" | "en"; onClose: () => void }) {
+  const t = content[lang];
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const current = surveySteps[step];
+  const isLast = step === surveySteps.length - 1;
+  const isRtl = lang === "ar";
 
-const AIBotMockup = () => (
-  <div className="w-full max-w-sm space-y-3 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-    <div className="h-12 border border-border rounded-xl bg-card flex items-center px-4 justify-between shadow-sm">
-      <div className="flex items-center gap-3">
-        <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center">
-          <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+  const select = (val: string) => {
+    setAnswers((prev) => ({ ...prev, [current.key]: val }));
+  };
+
+  const next = () => {
+    if (isLast) {
+      window.open(buildWhatsAppUrl(answers), "_blank");
+      onClose();
+    } else {
+      setStep((s) => s + 1);
+    }
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+        className="w-full max-w-lg bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
+        dir={isRtl ? "rtl" : "ltr"}
+      >
+        {/* Header */}
+        <div className="px-6 pt-6 pb-5 border-b border-border flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-bold font-sans text-foreground">{t.survey.title}</h3>
+            <p className="text-sm text-muted-foreground mt-1">{t.survey.sub}</p>
+          </div>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors mt-0.5" data-testid="button-survey-close">
+            <X size={18} />
+          </button>
         </div>
-        <div className="text-xs font-mono text-muted-foreground">AI_AGENT_01</div>
-      </div>
-      <div className="text-[10px] bg-green-500/10 text-green-500 border border-green-500/20 px-2 py-1 rounded-full font-mono">ACTIVE</div>
-    </div>
-    <div className="grid grid-cols-2 gap-3">
-      <div className="h-24 border border-border rounded-xl bg-card p-4 flex flex-col justify-between shadow-sm">
-        <div className="text-[10px] text-muted-foreground font-mono">Confidence</div>
-        <div className="text-2xl font-mono text-foreground font-light">98.4%</div>
-      </div>
-      <div className="h-24 border border-border rounded-xl bg-card p-4 flex flex-col justify-between shadow-sm">
-        <div className="text-[10px] text-muted-foreground font-mono">Tokens / sec</div>
-        <div className="text-2xl font-mono text-foreground font-light">42.1</div>
-      </div>
-    </div>
-    <div className="h-12 border border-border rounded-xl bg-card flex items-center px-4 gap-3 shadow-sm">
-      <div className="flex gap-1">
-        {[...Array(5)].map((_, i) => (
-          <div key={i} className="w-1 rounded-full bg-primary" style={{ height: `${8 + Math.sin(i * 1.2) * 6}px`, opacity: 0.4 + i * 0.12 }}></div>
-        ))}
-      </div>
-      <div className="text-xs text-muted-foreground font-mono flex-1">Processing query...</div>
-    </div>
-  </div>
-);
 
-const N8nMockup = () => (
-  <div className="relative w-full h-full flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.02]" style={{ minHeight: 160 }}>
-    <div className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 bg-card border border-border rounded-xl flex items-center justify-center shadow-sm z-10">
-      <div className="w-4 h-4 rounded-full bg-green-500/20 border border-green-500/40"></div>
-    </div>
-    <div className="absolute left-[52px] top-1/2 h-px w-12 bg-border"></div>
-    <div className="absolute left-[64px] top-[35%] -translate-y-1/2 w-11 h-11 bg-card border border-border rounded-xl shadow-sm z-10 flex flex-col items-center justify-center gap-1">
-      <div className="w-5 h-1 bg-muted-foreground/30 rounded-full"></div>
-      <div className="w-3 h-1 bg-muted-foreground/30 rounded-full"></div>
-    </div>
-    <div className="absolute left-[64px] top-[65%] -translate-y-1/2 w-11 h-11 bg-card border border-border rounded-xl shadow-sm z-10 flex items-center justify-center">
-      <div className="w-4 h-4 bg-primary/25 rounded-lg"></div>
-    </div>
-    <svg className="absolute inset-0 w-full h-full text-border pointer-events-none" style={{ zIndex: 0 }}>
-      <path d="M 48 80 C 56 80 56 55 64 55" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 48 80 C 56 80 56 105 64 105" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 120 55 L 148 55" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 120 105 L 148 105" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-    <div className="absolute right-10 top-[35%] -translate-y-1/2 w-11 h-11 bg-primary rounded-xl shadow-md z-10 flex items-center justify-center">
-      <div className="w-2 h-2 rounded-full bg-white animate-pulse"></div>
-    </div>
-    <div className="absolute right-10 top-[65%] -translate-y-1/2 w-11 h-11 bg-card border border-border rounded-xl shadow-sm z-10 flex items-center justify-center">
-      <div className="w-4 h-4 rounded-full border-2 border-muted-foreground/40 border-t-transparent animate-spin"></div>
-    </div>
-  </div>
-);
+        {/* Progress */}
+        <div className="px-6 pt-5 pb-2">
+          <div className="flex gap-1.5 mb-4">
+            {surveySteps.map((_, i) => (
+              <div key={i} className={`h-1 flex-1 rounded-full transition-all duration-300 ${i <= step ? "bg-primary" : "bg-border"}`}></div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground font-mono">{step + 1} / {surveySteps.length}</p>
+        </div>
 
+        {/* Question */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, x: isRtl ? -20 : 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: isRtl ? 20 : -20 }}
+            transition={{ duration: 0.25 }}
+            className="px-6 pb-4"
+          >
+            <p className="font-semibold text-foreground mb-4 text-base leading-relaxed">
+              {lang === "ar" ? current.question : current.questionEn}
+            </p>
+            <div className="space-y-2">
+              {current.options.map((opt) => {
+                const label = lang === "ar" ? opt.ar : opt.en;
+                const selected = answers[current.key] === label;
+                return (
+                  <button
+                    key={label}
+                    onClick={() => select(label)}
+                    className={`w-full text-start px-4 py-3 rounded-xl border text-sm transition-all duration-200 ${
+                      selected
+                        ? "border-primary bg-primary/10 text-foreground font-medium"
+                        : "border-border hover:border-primary/50 hover:bg-muted/50 text-muted-foreground"
+                    }`}
+                    data-testid={`option-${current.key}-${label}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      {selected ? <CheckCircle2 size={15} className="text-primary shrink-0" /> : <div className="w-3.5 h-3.5 rounded-full border border-border shrink-0"></div>}
+                      {label}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Footer */}
+        <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+          <button
+            onClick={() => setStep((s) => s - 1)}
+            disabled={step === 0}
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            data-testid="button-survey-back"
+          >
+            {isRtl ? <ArrowRight size={14} /> : <ArrowLeft size={14} />}
+            {t.survey.back}
+          </button>
+          <button
+            onClick={next}
+            disabled={!answers[current.key]}
+            className="flex flex-col items-center"
+            data-testid="button-survey-next"
+          >
+            <span className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-200 ${
+              answers[current.key]
+                ? "bg-primary text-white shadow-[0_4px_20px_rgba(37,99,235,0.3)] hover:shadow-[0_6px_25px_rgba(37,99,235,0.4)] hover:bg-primary/90"
+                : "bg-muted text-muted-foreground cursor-not-allowed"
+            }`}>
+              {isLast ? t.survey.submit : t.survey.next}
+              {isRtl ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
+            </span>
+            {isLast && answers[current.key] && (
+              <span className="text-[10px] text-muted-foreground mt-1.5 font-mono">{t.survey.submitSub}</span>
+            )}
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* ─── Main Landing Page ─── */
 export default function Landing() {
   const [lang, setLang] = useState<"ar" | "en">("ar");
   const [dark, setDark] = useState(true);
+  const [showSurvey, setShowSurvey] = useState(false);
 
   const t = content[lang];
 
@@ -263,16 +373,18 @@ export default function Landing() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
-  const mockups = [<WhatsAppMockup />, <AIBotMockup />, <N8nMockup />];
+  const openSurvey = () => setShowSurvey(true);
 
   return (
-    <div
-      className="min-h-screen bg-background text-foreground overflow-hidden selection:bg-primary selection:text-white"
-      dir={t.dir}
-      lang={t.lang}
-    >
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-white" dir={t.dir} lang={t.lang}>
+
+      {/* Survey Modal */}
+      <AnimatePresence>
+        {showSurvey && <SurveyModal lang={lang} onClose={() => setShowSurvey(false)} />}
+      </AnimatePresence>
+
       {/* Navbar */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
+      <nav className="fixed top-0 w-full z-50 bg-background/85 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="font-sans font-bold text-lg tracking-tight">
             Atmata Tech <span className="text-primary font-normal text-sm ms-2">أتمتا تيك</span>
@@ -283,7 +395,7 @@ export default function Landing() {
               className="text-xs border border-border rounded-full px-3 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all font-mono tracking-wider"
               data-testid="button-lang-toggle"
             >
-              {t.nav.langToggle}
+              {t.langToggle}
             </button>
             <button
               onClick={() => setDark(!dark)}
@@ -292,173 +404,151 @@ export default function Landing() {
             >
               {dark ? <Sun size={14} /> : <Moon size={14} />}
             </button>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="button-nav-contact">
-              <Button variant="outline" className="rounded-full border-border/80 hover:bg-muted/50 hover:shadow-sm transition-all text-sm">
-                {t.nav.cta}
-              </Button>
-            </a>
+            <Button
+              onClick={openSurvey}
+              size="sm"
+              className="rounded-full bg-primary text-white hover:bg-primary/90 shadow-[0_4px_14px_rgba(37,99,235,0.3)] hover:shadow-[0_6px_18px_rgba(37,99,235,0.4)] transition-all text-sm px-4"
+              data-testid="button-nav-cta"
+            >
+              {t.nav.cta}
+            </Button>
           </div>
         </div>
       </nav>
 
-      <main className="pt-28">
-        {/* 1. Hero */}
+      <main className="pt-24">
+
+        {/* ── 1. HERO ── */}
         <section className="container mx-auto px-6 py-28 md:py-40 flex flex-col items-center justify-center text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="max-w-4xl"
           >
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold leading-[1.15] text-foreground mb-8">
-              {t.hero.headline1}{" "}
-              <span className="text-primary">{t.hero.headline2}</span>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="inline-block border border-primary/30 bg-primary/8 text-primary text-xs font-mono px-4 py-1.5 rounded-full mb-10 tracking-widest"
+            >
+              {t.hero.badge}
+            </motion.div>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold leading-[1.12] text-foreground mb-8">
+              <span className="block">{t.hero.headline1}</span>
+              <span className="block text-muted-foreground/60">{t.hero.headline1b}</span>
+              <span className="block text-primary mt-2">{t.hero.headline2}</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-14 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
               {t.hero.sub}
             </p>
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="button-hero-cta">
-                <Button
-                  size="lg"
-                  className="h-14 px-10 rounded-full text-base font-medium shadow-[0_8px_30px_rgba(37,99,235,0.25)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.35)] transition-all bg-primary hover:bg-primary/90 text-white"
-                >
-                  {t.hero.cta}
-                </Button>
-              </a>
+              <Button
+                onClick={openSurvey}
+                size="lg"
+                className="h-14 px-10 rounded-full text-base font-medium shadow-[0_8px_30px_rgba(37,99,235,0.25)] hover:shadow-[0_12px_35px_rgba(37,99,235,0.35)] transition-all bg-primary hover:bg-primary/90 text-white"
+                data-testid="button-hero-cta"
+              >
+                {t.hero.cta}
+              </Button>
             </motion.div>
+            <p className="text-xs text-muted-foreground mt-4 font-mono">{t.hero.ctaSub}</p>
           </motion.div>
         </section>
 
-        {/* 2. Problem vs Solution */}
-        <section className="container mx-auto px-6 py-24 border-t border-border/50">
+        {/* ── 2. PAIN SECTION ── */}
+        <section className="container mx-auto px-6 py-20 border-t border-border/50">
           <FadeIn>
-            <div className="text-center mb-20">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 font-sans">{t.comparison.title}</h2>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 font-sans leading-snug">{t.pain.title}</h2>
+              <p className="text-muted-foreground text-lg mb-10">{t.pain.intro}</p>
+              <div className="grid sm:grid-cols-2 gap-4 mb-12">
+                {t.pain.items.map((item, i) => (
+                  <FadeIn key={i} delay={0.1 * i}>
+                    <div className="flex items-start gap-4 p-5 rounded-xl border border-border bg-card">
+                      <span className="text-2xl leading-none mt-0.5">{item.icon}</span>
+                      <p className="text-foreground leading-relaxed text-sm">{item.text}</p>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+              <FadeIn delay={0.4}>
+                <div className="p-6 rounded-2xl border border-destructive/20 bg-destructive/5">
+                  <p className="font-bold text-foreground mb-2">{t.pain.truth}</p>
+                  <p className="text-muted-foreground leading-relaxed">{t.pain.truthText}</p>
+                </div>
+              </FadeIn>
             </div>
           </FadeIn>
-
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-px bg-border/50 rounded-2xl overflow-hidden shadow-sm">
-            <FadeIn delay={0.1} className="bg-background p-10 md:p-14 h-full flex flex-col">
-              <div className="text-xs font-semibold text-muted-foreground mb-8 uppercase tracking-[0.15em]">{t.comparison.before.label}</div>
-              <h3 className="text-2xl font-sans font-bold mb-6">{t.comparison.before.title}</h3>
-              <ul className="space-y-5 text-muted-foreground">
-                {t.comparison.before.items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground mt-2 shrink-0"></span>
-                    <p className="leading-relaxed">{item}</p>
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
-
-            <FadeIn delay={0.2} className="bg-background p-10 md:p-14 h-full flex flex-col relative overflow-hidden">
-              <div className="absolute inset-0 bg-primary/[0.025] pointer-events-none"></div>
-              <div className="text-xs font-semibold text-primary mb-8 uppercase tracking-[0.15em] relative z-10">{t.comparison.after.label}</div>
-              <h3 className="text-2xl font-sans font-bold mb-6 relative z-10">{t.comparison.after.title}</h3>
-              <ul className="space-y-5 text-foreground relative z-10">
-                {t.comparison.after.items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
-                    <p className="leading-relaxed">{item}</p>
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
-          </div>
         </section>
 
-        {/* 3. Core Systems */}
-        <section className="bg-card border-y border-border/50 py-28 overflow-hidden">
+        {/* ── 3. OUTCOMES ── */}
+        <section className="bg-card border-y border-border/50 py-28">
           <div className="container mx-auto px-6">
             <FadeIn>
-              <div className="text-center mb-24 max-w-2xl mx-auto">
-                <h2 className="text-4xl md:text-5xl font-bold mb-5 font-sans">{t.systems.title}</h2>
-                <p className="text-muted-foreground text-lg">{t.systems.sub}</p>
+              <div className="text-center mb-20 max-w-2xl mx-auto">
+                <h2 className="text-3xl md:text-5xl font-bold mb-5 font-sans">{t.outcomes.title}</h2>
+                <p className="text-muted-foreground text-lg">{t.outcomes.sub}</p>
               </div>
             </FadeIn>
-
-            <div className="space-y-28">
-              {t.systems.items.map((sys, i) => {
-                const isEven = i % 2 === 0;
-                return (
-                  <div key={i} className="grid md:grid-cols-2 gap-16 items-center">
-                    <FadeIn delay={0.1} className={isEven ? "order-2 md:order-1" : "order-2"}>
-                      <div className="text-primary text-xs font-mono mb-4 tracking-[0.15em]">{sys.num}. {sys.tag}</div>
-                      <h3 className="text-2xl md:text-3xl font-sans font-bold mb-6">{sys.title}</h3>
-                      <ul className="space-y-4 text-muted-foreground">
-                        {sys.bullets.map((b, j) => (
-                          <li key={j} className="flex items-center gap-3">
-                            <div className="w-1 h-1 bg-primary rounded-full shrink-0"></div>
-                            {b}
-                          </li>
-                        ))}
-                      </ul>
-                    </FadeIn>
-                    <FadeIn delay={0.2} className={isEven ? "order-1 md:order-2" : "order-1"}>
-                      <div className="relative aspect-[4/3] rounded-2xl border border-border/60 bg-background shadow-lg overflow-hidden flex items-center justify-center p-8 group">
-                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent"></div>
-                        {mockups[i]}
-                      </div>
-                    </FadeIn>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. The Framework */}
-        <section className="container mx-auto px-6 py-28">
-          <FadeIn>
-            <div className="text-center mb-24 max-w-2xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 font-sans">{t.framework.title}</h2>
-              <p className="text-muted-foreground">{t.framework.sub}</p>
-            </div>
-          </FadeIn>
-
-          <div className="max-w-3xl mx-auto relative">
-            <div className="absolute start-[23px] md:start-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-border/60"></div>
-
-            <div className="space-y-16">
-              {t.framework.steps.map((step, i) => (
-                <FadeIn key={i} delay={0.1 * i} className="relative flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-16">
-                  <div
-                    className={`md:w-1/2 ms-16 md:ms-0 ${
-                      i % 2 === 0
-                        ? "md:text-end md:flex md:justify-end"
-                        : "md:order-2"
-                    }`}
-                  >
-                    <div>
-                      <h4 className="text-xl font-bold font-sans mb-2">{step.title}</h4>
-                      <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
-                    </div>
-                  </div>
-                  <div className="absolute start-0 md:start-1/2 md:-translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-background border border-border text-sm font-mono text-primary shadow-sm z-10">
-                    {step.num}
-                  </div>
+            <div className="grid md:grid-cols-3 gap-px bg-border/50 rounded-2xl overflow-hidden shadow-sm max-w-5xl mx-auto">
+              {t.outcomes.items.map((item, i) => (
+                <FadeIn key={i} delay={0.1 * i} className="bg-background p-8 md:p-10 flex flex-col h-full">
+                  <div className="text-3xl font-mono font-bold text-primary mb-4">{item.metric}</div>
+                  <h3 className="text-xl font-sans font-bold mb-3 text-foreground">{item.result}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm flex-1">{item.desc}</p>
                 </FadeIn>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 5. Final CTA */}
-        <section className="py-28 mt-8 bg-foreground text-background">
+        {/* ── 4. PROCESS ── */}
+        <section className="container mx-auto px-6 py-28">
+          <FadeIn>
+            <div className="text-center mb-20 max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 font-sans">{t.process.title}</h2>
+            </div>
+          </FadeIn>
+          <div className="max-w-2xl mx-auto space-y-6">
+            {t.process.steps.map((step, i) => (
+              <FadeIn key={i} delay={0.12 * i}>
+                <div className="flex items-start gap-6 p-7 rounded-2xl border border-border bg-card hover:border-primary/30 transition-all duration-300 group">
+                  <div className="shrink-0 w-12 h-12 rounded-full border border-border group-hover:border-primary/50 flex items-center justify-center text-sm font-mono text-primary transition-all">
+                    {step.num}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-foreground mb-2 font-sans">{step.title}</h4>
+                    <p className="text-muted-foreground leading-relaxed text-sm">{step.desc}</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 5. FINAL CTA ── */}
+        <section className="bg-foreground py-28">
           <div className="container mx-auto px-6 text-center">
             <FadeIn>
-              <h2 className="text-4xl md:text-6xl font-bold font-sans mb-8">{t.finalCta.title}</h2>
-              <p className="text-foreground/40 text-lg mb-14 max-w-xl mx-auto leading-relaxed">{t.finalCta.sub}</p>
+              <div className="inline-block border border-background/20 bg-background/10 text-background/70 text-xs font-mono px-4 py-1.5 rounded-full mb-8 tracking-widest">
+                {t.cta.badge}
+              </div>
+              <h2 className="text-3xl md:text-5xl font-bold font-sans text-background mb-6 max-w-3xl mx-auto leading-snug">
+                {t.cta.title}
+              </h2>
+              <p className="text-background/50 text-lg mb-12 max-w-xl mx-auto leading-relaxed">
+                {t.cta.sub}
+              </p>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="inline-block">
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="button-final-cta">
-                  <Button
-                    size="lg"
-                    className="h-14 px-10 rounded-full text-base font-medium bg-background text-foreground hover:bg-background/90 shadow-[0_8px_30px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.3)] transition-all"
-                  >
-                    {t.finalCta.cta}
-                  </Button>
-                </a>
+                <Button
+                  onClick={openSurvey}
+                  size="lg"
+                  className="h-14 px-10 rounded-full text-base font-medium bg-background text-foreground hover:bg-background/90 shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all"
+                  data-testid="button-final-cta"
+                >
+                  {t.cta.cta}
+                </Button>
               </motion.div>
             </FadeIn>
           </div>
@@ -466,8 +556,8 @@ export default function Landing() {
       </main>
 
       <footer className="py-7 border-t border-border/10 bg-foreground text-center">
-        <div className="container mx-auto px-6 font-mono tracking-widest text-xs text-foreground/30">
-          {t.footer}
+        <div className="container mx-auto px-6 font-mono tracking-widest text-xs text-foreground/25">
+          © {new Date().getFullYear()} ATMATA TECH. {lang === "ar" ? "جميع الحقوق محفوظة." : "ALL RIGHTS RESERVED."}
         </div>
       </footer>
     </div>
