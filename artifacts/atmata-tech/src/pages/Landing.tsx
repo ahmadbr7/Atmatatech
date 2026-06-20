@@ -385,21 +385,21 @@ export default function Landing() {
 
       {/* Navbar */}
       <nav className="fixed top-0 w-full z-50 bg-background/85 backdrop-blur-md border-b border-border/50">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="font-sans font-bold text-lg tracking-tight">
-            Atmata Tech <span className="text-primary font-normal text-sm ms-2">أتمتا تيك</span>
+        <div className="container mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-2">
+          <div className="font-sans font-bold text-base md:text-lg tracking-tight shrink-0">
+            Atmata Tech <span className="text-primary font-normal text-xs md:text-sm ms-1 hidden sm:inline">أتمتا تيك</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-              className="text-xs border border-border rounded-full px-3 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all font-mono tracking-wider"
+              className="text-xs border border-border rounded-full px-2.5 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all tracking-wider shrink-0"
               data-testid="button-lang-toggle"
             >
               {t.langToggle}
             </button>
             <button
               onClick={() => setDark(!dark)}
-              className="w-8 h-8 flex items-center justify-center rounded-full border border-border hover:bg-muted/50 transition-all text-muted-foreground hover:text-foreground"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-border hover:bg-muted/50 transition-all text-muted-foreground hover:text-foreground shrink-0"
               data-testid="button-theme-toggle"
             >
               {dark ? <Sun size={14} /> : <Moon size={14} />}
@@ -407,10 +407,11 @@ export default function Landing() {
             <Button
               onClick={openSurvey}
               size="sm"
-              className="rounded-full bg-primary text-white hover:bg-primary/90 shadow-[0_4px_14px_rgba(37,99,235,0.3)] hover:shadow-[0_6px_18px_rgba(37,99,235,0.4)] transition-all text-sm px-4"
+              className="rounded-full bg-primary text-white hover:bg-primary/90 shadow-[0_4px_14px_rgba(37,99,235,0.3)] hover:shadow-[0_6px_18px_rgba(37,99,235,0.4)] transition-all text-xs md:text-sm px-3 md:px-4 shrink-0"
               data-testid="button-nav-cta"
             >
-              {t.nav.cta}
+              <span className="hidden sm:inline">{t.nav.cta}</span>
+              <span className="sm:hidden">{lang === "ar" ? "احجز" : "Book"}</span>
             </Button>
           </div>
         </div>
@@ -430,14 +431,14 @@ export default function Landing() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-block border border-primary/30 bg-primary/8 text-primary text-xs font-mono px-4 py-1.5 rounded-full mb-10 tracking-widest"
+              className="inline-block border border-primary/30 bg-primary/[0.08] text-primary text-xs px-4 py-1.5 rounded-full mb-10 tracking-wide"
             >
               {t.hero.badge}
             </motion.div>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold text-foreground mb-8">
               <span className="block">{t.hero.headline1}</span>
               <span className="block text-muted-foreground/60">{t.hero.headline1b}</span>
-              <span className="block text-primary mt-2">{t.hero.headline2}</span>
+              <span className="block text-primary">{t.hero.headline2}</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
               {t.hero.sub}
