@@ -187,9 +187,21 @@
 
   body {
     @apply font-body antialiased bg-background text-foreground;
+    line-height: 1.7;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans tracking-tight;
+    @apply font-sans;
+    line-height: 1.55;
+  }
+
+  /* Arabic text with diacritics needs more vertical breathing room */
+  [lang="ar"] h1,
+  [lang="ar"] h2,
+  [lang="ar"] h3,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3 {
+    line-height: 1.7;
   }
 }

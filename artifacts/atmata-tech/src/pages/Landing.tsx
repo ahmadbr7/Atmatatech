@@ -434,7 +434,7 @@ export default function Landing() {
             >
               {t.hero.badge}
             </motion.div>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold leading-[1.12] text-foreground mb-8">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-sans font-bold text-foreground mb-8">
               <span className="block">{t.hero.headline1}</span>
               <span className="block text-muted-foreground/60">{t.hero.headline1b}</span>
               <span className="block text-primary mt-2">{t.hero.headline2}</span>
@@ -460,7 +460,7 @@ export default function Landing() {
         <section className="container mx-auto px-6 py-20 border-t border-border/50">
           <FadeIn>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 font-sans leading-snug">{t.pain.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 font-sans">{t.pain.title}</h2>
               <p className="text-muted-foreground text-lg mb-10">{t.pain.intro}</p>
               <div className="grid sm:grid-cols-2 gap-4 mb-12">
                 {t.pain.items.map((item, i) => (
@@ -534,7 +534,7 @@ export default function Landing() {
               <div className="inline-block border border-primary/30 bg-primary/10 text-primary text-xs font-mono px-4 py-1.5 rounded-full mb-8 tracking-widest">
                 {t.cta.badge}
               </div>
-              <h2 className="text-3xl md:text-5xl font-bold font-sans text-foreground mb-6 max-w-3xl mx-auto leading-snug">
+              <h2 className="text-3xl md:text-5xl font-bold font-sans text-foreground mb-6 max-w-3xl mx-auto">
                 {t.cta.title}
               </h2>
               <p className="text-muted-foreground text-lg mb-12 max-w-xl mx-auto leading-relaxed">
